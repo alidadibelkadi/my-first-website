@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aythawyd?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 40px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      margin: 0 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    #wah {
+      background: #ff6b6b;
+      color: white;
+      transition: transform 0.3s ease;
+      z-index: 2;
+    }
+
+    #la {
+      background: #ddd;
+      position: absolute;
+      left: 50%;
+      transform: translateX(120px);
+      z-index: 1;
+    }
+
+    .cats {
+      display: none;
+      margin-top: 30px;
+      font-size: 40px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Aythawyd?</h1>
+
+    <button id="wah">wah</button>
+    <button id="la">la</button>
+
+    <div class="cats" id="cats">
+      🐱🎉 🐱🎉 🐱🎉  
+      <br>
+      MEEEOOOOW 💖💍
+    </div>
+  </div>
+
+  <audio id="meow">
+    <source src="https://www.soundjay.com/animal/cat-meow-2.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let scale = 1;
+    const wah = document.getElementById("wah");
+    const la = document.getElementById("la");
+    const cats = document.getElementById("cats");
+    const meow = document.getElementById("meow");
+
+    // Move "la" randomly
+    function moveLa() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      la.style.left = x + "px";
+      la.style.top = y + "px";
+    }
+
+    // Clicking "la"
+    la.addEventListener("click", () => {
+      scale += 0.25;
+      wah.style.transform = `scale(${scale})`;
+      moveLa();
+    });
+
+    // Clicking "wah"
+    wah.addEventListener("click", () => {
+      cats.style.display = "block";
+      meow.play();
+      startConfetti();
+    });
+
+    // Confetti rain
+    function startConfetti() {
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.innerText = "🎉🐱";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
